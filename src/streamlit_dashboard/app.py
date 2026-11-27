@@ -1,6 +1,7 @@
 import streamlit as st
-from utils.charts import plot_birth_decades, plot_sex_ratio
-from utils.database import get_redis_client, load_data
+
+from streamlit_dashboard.utils.charts import plot_birth_decades, plot_sex_ratio
+from streamlit_dashboard.utils.database import get_redis_client, load_data
 
 st.set_page_config(page_title="Test Dashboard", layout="wide")
 
