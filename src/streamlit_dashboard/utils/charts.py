@@ -3,7 +3,7 @@ import plotly.express as px
 from plotly.graph_objs import Figure
 
 
-def plot_sex_ratio(data) -> Figure:
+def plot_sex_ratio(data: pd.DataFrame) -> Figure:
   sex_labels = {
     "M": "Male",
     "F": "Female",
@@ -14,7 +14,6 @@ def plot_sex_ratio(data) -> Figure:
 
   sex_counts.columns = ["Sex", "Count"]
 
-  # Create the pie chart
   fig = px.pie(
     sex_counts,
     names="Sex",
@@ -36,24 +35,15 @@ def plot_sex_ratio(data) -> Figure:
   return fig
 
 
-def plot_birth_decades(data) -> Figure:
-  # Convert birthdate to datetime
+def plot_birth_decades(data: pd.DataFrame) -> Figure:
   birth_dates = pd.to_datetime(data["birthdate"], errors="coerce")
-
-  # Calculate birth decade (e.g., 1980, 1990, 2000)
   decades = (birth_dates.dt.year // 10) * 10
-
-  # Count patients per decade, excluding missing or invalid dates
   decade_counts = decades.value_counts().sort_index()
-
-  # Create readable decade labels
   decade_counts.index = [f"{d}s" for d in decade_counts.index]
 
-  # Create bar plot
   fig = px.bar(
     x=decade_counts.index, y=decade_counts.values, labels={"x": "Birth decade", "y": "Number of patients"}, title="Number of Patients by Birth Decade"
   )
 
   fig.update_layout(xaxis_title="Birth decade", yaxis_title="Number of patients")
-
   return fig
