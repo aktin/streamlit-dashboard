@@ -1,8 +1,9 @@
 import pandas as pd
 import plotly.express as px
+from plotly.graph_objs import Figure
 
 
-def plot_sex_ratio(data):
+def plot_sex_ratio(data) -> Figure:
   sex_labels = {
     "M": "Male",
     "F": "Female",
@@ -35,7 +36,7 @@ def plot_sex_ratio(data):
   return fig
 
 
-def plot_birth_decades(data):
+def plot_birth_decades(data) -> Figure:
   # Convert birthdate to datetime
   birth_dates = pd.to_datetime(data["birthdate"], errors="coerce")
 
