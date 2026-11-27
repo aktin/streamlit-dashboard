@@ -20,5 +20,5 @@ def get_redis_client() -> redis.Redis:
 def load_data(_redis_client: redis.Redis) -> pd.DataFrame:
   """Load patient data from Redis database."""
   patient_ids = _redis_client.smembers("patients")
-  df = pd.DataFrame([_redis_client.hgetall(f"patient:{pid}") for pid in patient_ids])
+  df = pd.DataFrame([_redis_client.hgetall(f"patient:{str(pid)}") for pid in patient_ids])
   return df
