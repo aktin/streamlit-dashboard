@@ -26,11 +26,10 @@ What each workflow does and when it runs. A pull request means one into `main`. 
 | `verify.yml` | yes | yes | | | Starts the shared `verify-python.yml`. It checks the Dockerfiles with hadolint, the shell scripts with shellcheck and the workflow files with actionlint, installs the dependencies from `uv.lock` and runs `ruff format --check`, `ruff check`, `mypy`, `pytest` and `uv build`. The run fails when hadolint reports an error, shellcheck a warning or worse, actionlint any finding, or one of the uv steps fails |
 | `scan-dependencies.yml` | yes | | | | Compares the dependencies before and after the pull request and fails when a newly added one has a known vulnerability of severity high or critical. On failure it writes the findings as a comment into the pull request |
 | `scan-codeql.yml` | yes | yes | Mondays 03:00 | | Scans the Python code with CodeQL and reports the findings in the Security tab. It also scans the workflow files. Shell scripts are not scanned |
-| `scan-scorecard.yml` | | yes | Mondays 04:00 | | Rates the security practices of the repository, for example branch rules, pinned actions, token permissions and code review, publishes the score to OpenSSF and to the Security tab and feeds the badge in the root README. It changes nothing |
 
 In `verify.yml` and `scan-codeql.yml` a newer run for the same pull request or branch cancels the one that is still running.
 
-Dependabot is configured in `.github/dependabot.yml`. Once a week it opens one grouped pull request per ecosystem, one for the Python dependencies (`uv`) and one for the GitHub Actions referenced in the workflow files. These pull requests go to `main`. Dependabot alerts and security updates are switched on in the repository settings and report known vulnerabilities in dependencies that are already in use. Security updates always open their pull requests against `main`.
+Dependabot is configured in `.github/dependabot.yml`. Once a week it opens one grouped pull request that covers the Python dependencies (`uv`) and the GitHub Actions referenced in the workflow files. These pull requests go to `main`. Dependabot alerts and security updates are switched on in the repository settings and report known vulnerabilities in dependencies that are already in use. Security updates always open their pull requests against `main`.
 
 ## Gates on `main`
 
