@@ -1,0 +1,52 @@
+services:
+  streamlit:
+    image: python:3.14-slim
+    container_name: dashboard-streamlit
+    working_dir: /app
+    environment:
+      UV_PROJECT_ENVIRONMENT: /app/.venv
+      UV_LINK_MODE: copy
+    volumes:
+      - .:/app
+      - /app/.venv
+    ports:
+      - "8502:8501"
+    env_file:
+      - ./src/streamlit_dashboard/.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      redis-init:
+        condition: service_completed_successfully
+    command: >
+      sh -c "pip install uv &&
+      uv sync --no-dev &&
+      uv run streamlit run src/streamlit_dashboard/app.py --server.address=0.0.0.0"
+    restart: unless-stopped
+
+  redis:
+    image: redis:8
+    container_name: dashboard-redis
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  redis-init:
+    image: redis:8
+    volumes:
+      - ./src/redis_db/init.redis:/init.redis:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    entrypoint: [ "/bin/sh", "-c" ]
+    command:
+      - "redis-cli -h redis < /init.redis"
+    restart: "no"
+
+volumes:
+  redis-data:
