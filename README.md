@@ -8,7 +8,7 @@
 
 ## Stack
 
-uv-managed Python package (src layout), ruff for linting and formatting, mypy strict, pytest with coverage gate, lefthook with shared hooks from aktin-github-scripts, and a hardened GitHub Actions pipeline (CI, CodeQL, dependency review).
+uv-managed Python package (src layout), ruff for linting and formatting, mypy strict, pytest with coverage, lefthook with shared hooks from aktin-github-scripts, and a hardened GitHub Actions pipeline (CI, CodeQL, dependency review).
 
 ## Getting started
 
@@ -51,7 +51,7 @@ GitHub asks the code owners in `.github/CODEOWNERS` for a review of every pull r
 | uv | Package and environment manager, single lockfile |
 | ruff | Owns linting and formatting |
 | mypy strict | Type checks `src` and `tests` |
-| pytest + coverage | Unit tests with an 80% line gate (`fail_under`) |
+| pytest + coverage | Unit tests with a coverage report |
 | Pinned Python | Interpreter version fixed in `.python-version`, floor in `requires-python` |
 | lefthook | All hooks come from [aktin-github-scripts](https://github.com/aktin/aktin-github-scripts#git-hooks), see `lefthook.yml`. pre-commit formats and lints staged Python files, scans for secrets with gitleaks, lints staged workflows, Dockerfiles and shell scripts and rejects data files and large files, commit-msg enforces Conventional Commits and rejects oversized commits, pre-push runs `uv run mypy`, `uv run pytest` and `uv build` |
 | GitHub workflows and rules | Checks on pull requests, CodeQL, dependency review, Dependabot and the ruleset on `main`. Details in [.github/workflows/README.md](.github/workflows/README.md) |
