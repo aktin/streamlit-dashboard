@@ -32,14 +32,14 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org),
 <type>(<optional scope>): <subject>
 ```
 
-Allowed types are `feat fix docs style refactor perf test chore`, the subject starts lowercase and has no trailing period, every line of the message stays at most 100 characters.
+Allowed types are `build chore ci docs feat fix perf refactor revert style test`, the subject starts lowercase and has no trailing period, every line of the message stays at most 100 characters.
 
 ## Repository settings
 
-The repository was created with `new-repo.sh` from [aktin-github-scripts](https://github.com/aktin/aktin-github-scripts) which also applied the settings profile `no-release.json`. To apply it again, run from the root of aktin-github-scripts:
+The repository was created with `new-repo.sh` from [aktin-github-scripts](https://github.com/aktin/aktin-github-scripts) which also applied the settings profile `prototype.json`. To apply it again, run from the root of aktin-github-scripts:
 
 ```sh
-repo-settings/apply.sh aktin/streamlit-dashboard repo-settings/no-release.json
+repo-settings/apply.sh aktin/streamlit-dashboard repo-settings/prototype.json
 ```
 
 GitHub asks the code owners in `.github/CODEOWNERS` for a review of every pull request into `main`. The merge does not wait for it.
