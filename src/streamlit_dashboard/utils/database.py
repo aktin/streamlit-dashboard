@@ -1,9 +1,8 @@
 import os
 
 import pandas as pd
-import streamlit as st
-
 import redis
+import streamlit as st
 
 
 @st.cache_resource
