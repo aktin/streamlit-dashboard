@@ -6,6 +6,30 @@
 
 # Dashboard for AKTIN DWHs
 
+## Usage
+
+Prerequisites: [uv](https://docs.astral.sh/uv/) on PATH.
+
+1. Install dependencies:
+	```sh
+	uv sync
+	```
+
+2. Run `__init__.py` in `src/redis_db` to create `init.redis`.
+
+3. create `src/streamlit_dashboard/.env` file with:
+	```
+	REDIS_HOST=redis
+	REDIS_PORT=6379
+	```
+
+4. Run docker compose in top level dir:
+	```sh
+	docker compose up -d
+	```
+ 
+5. The dashboard is available from `localhost:8502`.
+
 ## Stack
 
 uv-managed Python package (src layout), ruff for linting and formatting, mypy strict, pytest with coverage, lefthook with shared hooks from aktin-github-scripts, and a hardened GitHub Actions pipeline (CI, CodeQL, dependency review).
