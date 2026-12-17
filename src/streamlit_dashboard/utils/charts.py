@@ -37,7 +37,7 @@ def plot_sex_ratio(data: pd.DataFrame) -> Figure:
 
 def plot_birth_decades(data: pd.DataFrame) -> Figure:
   birth_dates = pd.to_datetime(data["birthdate"], errors="coerce")
-  birth_years = birth_dates.map(lambda x: x.year if pd.notna(x) else pd.NA)
+  birth_years = birth_dates.dt.year
   decades = birth_years.floordiv(10).mul(10)
   decade_counts = decades.value_counts().sort_index()
   decade_counts.index = [f"{d}s" for d in decade_counts.index]
@@ -45,6 +45,4 @@ def plot_birth_decades(data: pd.DataFrame) -> Figure:
   fig = px.bar(
     x=decade_counts.index, y=decade_counts.values, labels={"x": "Birth decade", "y": "Number of patients"}, title="Number of Patients by Birth Decade"
   )
-
-  fig.update_layout(xaxis_title="Birth decade", yaxis_title="Number of patients")
   return fig
