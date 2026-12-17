@@ -6,7 +6,7 @@ from redis_db.util import generate_patient, redis_quote
 NUM_ROWS = 10
 NUM_ARBITRARY_COLUMNS = 20
 
-OUTPUT_FILE = Path("init.redis")
+OUTPUT_FILE = Path(__file__).parent / "init.redis"
 
 # Date ranges
 MIN_BIRTHDATE = date(1920, 1, 1)
@@ -45,14 +45,9 @@ def main() -> None:
       redis_parts = [f"HSET patient:{patient_id}"]
       for key, value in patient.items():
         redis_parts.append(key)
-        if key == "sex":
-          redis_parts.append(f'"{value}"')
-        else:
-          redis_parts.append(redis_quote(value))
+        redis_parts.append(redis_quote(value))
       file.write(" ".join(redis_parts) + "\n")
-
-    if patient_ids:
-      file.write("\nSADD patients " + " ".join(patient_ids))
+    file.write("\nSADD patients " + " ".join(patient_ids))
 
   print(f"Successfully generated {NUM_ROWS} patients.")
   print(f"Arbitrary columns per patient: {NUM_ARBITRARY_COLUMNS}")
